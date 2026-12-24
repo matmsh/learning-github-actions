@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Running a single command in Job1
-        runs: echo "Hello world" 
+        run: echo "Hello world" 
       - name: Checking os release for runner
         run: cat /etc/os-release
         
