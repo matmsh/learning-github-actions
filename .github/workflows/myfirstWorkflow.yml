@@ -4,7 +4,7 @@ name: my-first-workflow
 on: 
   push:
   schedule:
-  # runs everty 5 minute
+  # runs at 5 minute past the hour
     - cron: "5 * * * *"
   # Add "run workflow" button to Actions web page
   workflow_dispatch: 
