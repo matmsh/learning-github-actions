@@ -3,12 +3,7 @@ name: my-first-workflow
 # to get a trigger on every push in this repo in anybranch 
 on: 
   push:
-  schedule:
-  # runs at 5 minute past the hour
-    - cron: "5 * * * *"
-  # Add "run workflow" button to Actions web page
-  workflow_dispatch: 
-
+ 
 jobs: 
   job1:
     name: JOB1
