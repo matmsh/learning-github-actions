@@ -15,7 +15,8 @@ jobs:
           ls -ltra
           hostname
       - name: Step 2 Checkout
-        run: actions/checkout@v6.1.0
+        # checkout action is created by GitHub
+        uses: actions/checkout@v6.1.0
       - name: Step 3
         run: |
           pwd
