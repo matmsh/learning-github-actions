@@ -11,16 +11,18 @@ jobs:
     steps:
       - name: Step 1
         run: |
-          pwd
-          ls -ltra
-          hostname
-      - name: Step 2 Checkout
-        # checkout action is created by GitHub
-        uses: actions/checkout@v6.1.0
-      - name: Step 3
-        run: |
-          pwd
-          ls -lrta
-          hostname
+          echo `pwd` > myartifact.txt
+          mkdir myfolder          
+          echo `hostname` >> myfolder/hostname.txt
+          echo `ls -lrta` >> myfolder/list.txt
+      - name: create artifact
+        # create artifact of myartfact.txt and files in folder myfolder
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: myArtifacts
+          path: |
+            ./myartifact.txt
+            myfolder/
+     
 
   
