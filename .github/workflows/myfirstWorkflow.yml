@@ -24,20 +24,20 @@ jobs:
             ./myartifact.txt
             myfolder/
 
- job2:
-   name: JOB2
-   runs-on: ubuntu-latest
-   steps:
-     - name: Checking current directory
-       run: |
-         ls -lrt
-     - name: Download myArtifacts 
-       uses: actions/download-artifact@v8.0.2
-       with:
-         name: myArtifacts
-     - name: Checking current directory post download
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checking current directory
+        run: |
+          ls -lrt
+      - name: Download myArtifacts 
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: myArtifacts
+      - name: Checking current directory post download
        run: |
          pwd
-         -lsrt
+        -lsrt
 
   
