@@ -36,8 +36,8 @@ jobs:
         with:
           name: myArtifacts
       - name: Checking current directory post download
-       run: |
-         pwd
-        -lsrt
+        run: |
+          pwd
+          ls -lrta
 
   
