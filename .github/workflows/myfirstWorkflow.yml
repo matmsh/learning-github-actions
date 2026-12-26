@@ -68,5 +68,15 @@ jobs:
         run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using ${{vars.MY_USER}}"
       - name: Referring Environment Secrets
         run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
-
+  production:
+    name: PRODUCTION DEVELOPMENT  
+    runs-on: ubuntu-latest
+    environment: 
+      name: PRODUCTION
+    steps:
+      # The variables in the following are from environment STAGING
+      - name: Referring Environment variables
+        run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using ${{vars.MY_USER}}"
+      - name: Referring Environment Secrets
+        run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
        
