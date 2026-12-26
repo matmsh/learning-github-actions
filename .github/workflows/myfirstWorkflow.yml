@@ -63,4 +63,16 @@ jobs:
           echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.ref_name}}"
           echo "[INFO] Current job id is ${{job.check_run_id}}"
 
-  
+ staging:
+   name: STAGE DEVELOPMENT  
+   runs-on: unbuntu-latest
+   environment: 
+     name: STAGING
+   steps:
+     # The variables in the following are from environment STAGING
+     - name: Referring Environment variables
+       run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using $${vars.MY_USER}}"
+     - name: Referring Environment Secrets
+       run: echo "[INFO] Password for ${{vars.MY_USER}}is ${{secrets.MY_PASSWORD}}
+
+       
