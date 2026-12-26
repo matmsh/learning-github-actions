@@ -10,6 +10,7 @@ on:
     # This workflow is triggered when there is PR to merge this branch to main
     branches:
       - main
+  workflow_dispatch: 
 
 env:
   ENV_TYPE: DEV
