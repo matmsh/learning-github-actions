@@ -3,6 +3,7 @@ name: my-first-workflow
 # to get a trigger on every push in this repo in anybranch 
 on: 
   push:
+  workflow_dispatch: 
   
 env:
   ENV_TYPE: DEV
