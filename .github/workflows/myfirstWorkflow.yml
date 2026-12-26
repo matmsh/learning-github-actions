@@ -3,17 +3,18 @@ name: my-first-workflow
 # to get a trigger on every push in this repo in anybranch 
 on: 
   push:
-    # This workflow is triggered when there is a push main or a branch
-    branches:
+      # This workflow is triggered when there is a push to dev, main or a branch wih name starting feature-*
+    branches:    
       - main
   pull_request:
     # This workflow is triggered when there is PR to merge this branch to main
     branches:
       - main
-  workflow_dispatch: 
 
+  workflow_dispatch: 
+  
 env:
-  ENV_TYPE: DEV
+  ENV_TYPE: DEV_ENV3
   APP_USER: foo
 
 jobs: 
@@ -61,19 +62,34 @@ jobs:
       - name: Reference built-in variables
         run: |
           echo "[INFO] Triggered by ${{github.event_name}}"
-          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.ref_name}}"
+          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.head_ref}}"
           echo "[INFO] Current job id is ${{job.check_run_id}}"
 
   staging:
-    name: STAGE DEVELOPMENT  
-    runs-on: unbuntu-latest
+    name: STAGE DEPLOYMENT
+    runs-on: ubuntu-latest
     environment: 
       name: STAGING
+    if: github.event_name == 'pull_request' && github.head_ref == 'dev' && github.base_ref == 'main'
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
-        run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using $${vars.MY_USER}}"
+        run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using ${{vars.MY_USER}}"
       - name: Referring Environment Secrets
-        run: echo "[INFO] Password for ${{vars.MY_USER}}is ${{secrets.MY_PASSWORD}}"
-
+        run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
+      - name: Show built-in variable
+        run: |
+          echo "github.head_ref=${{github.head_ref}}, github.base_ref=${{github.base_ref}}"
+  production:
+    name: PRODUCTION DEPLOYMENT 
+    runs-on: ubuntu-latest
+    environment: 
+      name: PRODUCTION
+    if: github.head_ref == 'main'  
+    steps:
+      # The variables in the following are from environment STAGING
+      - name: Referring Environment variables
+        run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using ${{vars.MY_USER}}"
+      - name: Referring Environment Secrets
+        run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
        
