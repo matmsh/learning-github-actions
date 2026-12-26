@@ -57,5 +57,10 @@ jobs:
       - name: Reference a sceret
         run: |
           echo "[INFO] APP_PASSWORD is ${{secrets.APP_PASSWORD}}"
+      - name: Reference built-in variables
+        run: |
+          echo "[INFO] Triggered by ${{github.event_name}}"
+          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.ref_name}}"
+          echo "[INFO] Current job id is ${{job.check_run_id}}"
 
   
