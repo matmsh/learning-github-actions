@@ -58,10 +58,11 @@ jobs:
           echo "[INFO] Current job id is ${{job.check_run_id}}"
 
   staging:
-    name: STAGE DEVELOPMENT  
+    name: STAGE DEPLOYMENT
     runs-on: ubuntu-latest
     environment: 
       name: STAGING
+    if: github.ref_name == 'dev'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
@@ -72,7 +73,8 @@ jobs:
     name: PRODUCTION DEVELOPMENT  
     runs-on: ubuntu-latest
     environment: 
-      name: PRODUCTION
+      name: PRODUCTION DEPLOYMENT
+    if: github.ref_name == 'main'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
