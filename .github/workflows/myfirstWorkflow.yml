@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: STAGING
-    if: github.head_ref == 'dev'  
+    if: github.event_name == 'pull_request' && github.head_ref == 'dev' && github.base_ref == 'main'
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
