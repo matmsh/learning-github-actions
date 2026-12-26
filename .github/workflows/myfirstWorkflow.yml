@@ -11,6 +11,10 @@ on:
     branches:
       - main
 
+env:
+  ENV_TYPE: DEV
+  APP_USER: foo
+
 jobs: 
   job1:
     name: JOB1
@@ -47,5 +51,8 @@ jobs:
         run: |
           pwd
           ls -lrta
+      - name: Reference environment variables
+        run: |
+          echo "[INFO Deployed to $ENV_TYPE by user $APP_USER]"
 
   
