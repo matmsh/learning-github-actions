@@ -70,6 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: STAGING
+    # Job staging to run on pull request from dev to main  
     if: github.event_name == 'pull_request' && github.head_ref == 'dev' && github.base_ref == 'main'
     steps:
       # The variables in the following are from environment STAGING
@@ -85,7 +86,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: PRODUCTION
-    if: github.head_ref == 'main'  
+    # Job production to run when push to main  
+    if: github.event_name == 'push' && github.ref_name == 'main'
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
