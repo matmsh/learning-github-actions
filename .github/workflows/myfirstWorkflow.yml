@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: STAGING
-    if: github.head_ref == 'refs/heads/dev'  
+    if: github.head_ref == 'dev'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: PRODUCTION
-    if: github.head_ref == 'refs/heads/main'  
+    if: github.head_ref == 'main'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
