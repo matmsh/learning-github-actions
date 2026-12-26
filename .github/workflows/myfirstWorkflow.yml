@@ -59,7 +59,7 @@ jobs:
 
   staging:
     name: STAGE DEVELOPMENT  
-    runs-on: unbuntu-latest
+    runs-on: ubuntu-latest
     environment: 
       name: STAGING
     steps:
