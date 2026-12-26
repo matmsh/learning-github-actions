@@ -54,6 +54,8 @@ jobs:
       - name: Reference environment variables
         run: |
           echo "[INFO Deployed to $ENV_TYPE by user $APP_USER]"
+      - name: Reference a sceret
+        run: |
           echo "[INFO] APP_PASSWORD is ${{secrets.APP_PASSWORD}}"
 
   
