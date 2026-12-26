@@ -14,7 +14,7 @@ on:
   workflow_dispatch: 
   
 env:
-  ENV_TYPE: DEV_ENV2
+  ENV_TYPE: DEV_ENV3
   APP_USER: foo
 
 jobs: 
@@ -77,6 +77,9 @@ jobs:
         run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using ${{vars.MY_USER}}"
       - name: Referring Environment Secrets
         run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
+      - name: Show built-in variable
+        run: |
+          echo "github.head_ref=${{github.head_ref}}, github.base_ref=${{github.base_ref}}"
   production:
     name: PRODUCTION DEPLOYMENT 
     runs-on: ubuntu-latest
