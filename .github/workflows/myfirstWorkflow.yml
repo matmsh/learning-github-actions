@@ -62,7 +62,7 @@ jobs:
       - name: Reference built-in variables
         run: |
           echo "[INFO] Triggered by ${{github.event_name}}"
-          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.ref_name}}"
+          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.head_ref}}"
           echo "[INFO] Current job id is ${{job.check_run_id}}"
 
   staging:
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: 
       name: STAGING
-    if: github.ref_name == 'dev'  
+    if: github.head_ref == 'refs/heads/dev'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
@@ -78,11 +78,11 @@ jobs:
       - name: Referring Environment Secrets
         run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
   production:
-    name: PRODUCTION DEVELOPMENT  
+    name: PRODUCTION DEPLOYMENT  
     runs-on: ubuntu-latest
     environment: 
-      name: PRODUCTION DEPLOYMENT
-    if: github.ref_name == 'main'  
+      name: PRODUCTION
+    if: github.head_ref == 'refs/heads/main'  
     steps:
       # The variables in the following are from environment STAGING
       - name: Referring Environment variables
