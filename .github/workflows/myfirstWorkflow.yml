@@ -78,7 +78,7 @@ jobs:
       - name: Referring Environment Secrets
         run: echo "[INFO] Password for ${{vars.MY_USER}} is ${{secrets.MY_PASSWORD}}"
   production:
-    name: PRODUCTION DEPLOYMENT  
+    name: PRODUCTION DEPLOYMENT 
     runs-on: ubuntu-latest
     environment: 
       name: PRODUCTION
