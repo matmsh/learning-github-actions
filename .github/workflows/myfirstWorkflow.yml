@@ -3,15 +3,18 @@ name: my-first-workflow
 # to get a trigger on every push in this repo in anybranch 
 on: 
   push:
-    # This workflow is triggered when there is a push to dev, main or a branch wih name starting feature-*
+    # This workflow is triggered when there is a push main or a branch
     branches:
-      - dev
       - main
-      - 'feature-*'
   pull_request:
     # This workflow is triggered when there is PR to merge this branch to main
     branches:
       - main
+  workflow_dispatch: 
+
+env:
+  ENV_TYPE: DEV
+  APP_USER: foo
 
 jobs: 
   job1:
@@ -49,5 +52,28 @@ jobs:
         run: |
           pwd
           ls -lrta
+      - name: Reference environment variables
+        run: |
+          echo "[INFO Deployed to $ENV_TYPE by user $APP_USER]"
+      - name: Reference a sceret
+        run: |
+          echo "[INFO] APP_PASSWORD is ${{secrets.APP_PASSWORD}}"
+      - name: Reference built-in variables
+        run: |
+          echo "[INFO] Triggered by ${{github.event_name}}"
+          echo "[INFO] New changes added by user ${{github.actor}} in branch ${{github.ref_name}}"
+          echo "[INFO] Current job id is ${{job.check_run_id}}"
 
-  
+  staging:
+    name: STAGE DEVELOPMENT  
+    runs-on: unbuntu-latest
+    environment: 
+      name: STAGING
+    steps:
+      # The variables in the following are from environment STAGING
+      - name: Referring Environment variables
+        run: echo "[INFO] running deployment on ${{vars.MY_HOST}} using $${vars.MY_USER}}"
+      - name: Referring Environment Secrets
+        run: echo "[INFO] Password for ${{vars.MY_USER}}is ${{secrets.MY_PASSWORD}}
+
+       
