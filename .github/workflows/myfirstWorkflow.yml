@@ -14,7 +14,7 @@ on:
   workflow_dispatch: 
   
 env:
-  ENV_TYPE: DEV_ENV
+  ENV_TYPE: DEV_ENV2
   APP_USER: foo
 
 jobs: 
