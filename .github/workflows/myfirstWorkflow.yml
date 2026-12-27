@@ -29,7 +29,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt 
       - name: Run unit tests
-        run: pytest -v 
+        run: | 
+          mkdir reports
+          # --cov=. Measure code coverage across the entire current directory
+          # -cov-report=xml Generates a coverage.xml in root directory.
+          # -cov-report=term-missing Prints a coverage summary table and list exact lines that were not executed in the tests 
+          pytest --junitxml=reports/unit-test-results.xml --cov=. --cov-report=xml --cov-report=term-missing -v 
+      - name: Upload code coverage report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: unit-test-report
+          path: reports/
           
 
 
