@@ -95,7 +95,7 @@ jobs:
           tags: matmsh:${{steps.vars.outputs.IMAGE_TAG }}
           load: true  # Need this for the next step to save image to a file
       - name: Save Docker image to a file
-        run: docker save matmsh:${{steps.vars.outputs.IMAGE_TAG }} - o learning_app.tar
+        run: docker save matmsh:${{steps.vars.outputs.IMAGE_TAG }} -o learning_app.tar
       - name: Upload Docker image artifact
         uses: actions/upload-artifact@v5.0.0
         with:
