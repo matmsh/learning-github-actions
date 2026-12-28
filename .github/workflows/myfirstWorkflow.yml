@@ -41,5 +41,41 @@ jobs:
           name: unit-test-report
           path: reports/
           
+  codeql:
+    # A job to use CodeQL to scan python code, and upload result to security tab
+    name: CodeQL Security scan
+    runs-on: ubuntu-24.04
+    permissions: 
+      actions: read
+      contents: read
+      security-events: write # Required to upload the analysis results to security tab
+    strategy:
+      matrix:
+        language: [ 'python']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6.1.0
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+         category: "security"
+    
+          
 
+
+
+        
+
+
+          
+      
+
+
+
+
+    
 
