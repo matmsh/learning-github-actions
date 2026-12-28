@@ -13,15 +13,11 @@ on:
 
   workflow_dispatch:
   
-  
-env :
-  UBUNTU_VERSION: "ubuntu-24.04"
-
 
 jobs:
   unit-tests:
     name: Running unit tests 
-    runs-on: $UBUNTU_VERSION
+    runs-on: ubuntu-24.04
     steps:
       - name: checkout code
         uses: actions/checkout@v6.1.0
@@ -50,7 +46,7 @@ jobs:
     # A job to use CodeQL to scan python code, and upload result to security tab.
     # For GitHUb Free, CodeQL cannot upload results to security tan unless the repository is public.
     name: CodeQL Security scan
-    runs-on: $UBUNTU_VERSION
+    runs-on: ubuntu-24.04
     permissions: 
       actions: read
       contents: read
