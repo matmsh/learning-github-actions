@@ -12,6 +12,12 @@ on:
       - main
 
   workflow_dispatch:
+
+# For codeql job in ci-pipeline.yml
+permissions: 
+  actions: read
+  security-events: write
+  contents: read
   
 
 jobs: 
