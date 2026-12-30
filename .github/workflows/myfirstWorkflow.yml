@@ -26,3 +26,5 @@ jobs:
     uses: matmsh/reusable-workflows/.github/workflows/ci-pipeline.yml@main
     secrets:
       DUMMY_TOKEN: ${{secrets.DUMMY_TOKEN }}
+    with:
+      run_codeql: false
