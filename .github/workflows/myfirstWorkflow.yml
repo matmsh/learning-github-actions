@@ -16,6 +16,7 @@ on:
 
 jobs: 
   ci-pipeline-job:
+    # Call reusable workflow 
     uses: matmsh/reusable-workflows/.github/workflows/ci-pipeline.yml@main
     secrets:
       DUMMY_TOKEN: ${{secrets.DUMMY_TOKEN }}
