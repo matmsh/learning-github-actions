@@ -1,6 +1,4 @@
-# name will appear on the left og Actions web page
 name: my-first-workflow
-# to get a trigger on every push in this repo in anybranch 
 on: 
   push:
       # This workflow is triggered when there is a push to dev, main or a branch wih name starting feature-*
