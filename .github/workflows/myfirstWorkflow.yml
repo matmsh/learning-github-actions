@@ -27,4 +27,5 @@ jobs:
     secrets:
       DUMMY_TOKEN: ${{secrets.DUMMY_TOKEN }}
     with:
-      run_codeql: false
+      # Setting run-codeql to false wikk skip codeql and also build (because build depends of codeql)
+      run_codeql: true
