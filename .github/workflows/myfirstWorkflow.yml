@@ -39,6 +39,6 @@ jobs:
         with:
           username: foo
       - name: Use Action output
-        run: echo "Action says - ${{steps.greet.outputs.message}}
+        run: echo "Action says - ${{steps.greet.outputs.message}}"
         
  
