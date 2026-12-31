@@ -29,3 +29,16 @@ jobs:
     with:
       # Setting run-codeql to false wikk skip codeql and also build (because build depends of codeql)
       run_codeql: true
+
+  composit-action-demo-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Calling custom action 
+        id: greet
+        uses: matmsh/greeting-action@main
+        with:
+          username: foo
+      - name: Use Action output
+        run: echo "Action says - ${{steps.greet.outputs.message}}
+        
+ 
